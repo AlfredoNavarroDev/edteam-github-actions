@@ -11,16 +11,16 @@ jobs:
 
     goodbye:
         runs-on: ubuntu-latest
-        #needs: hello
-        #if: ${{ success() }}
+        needs: hello
+        if: ${{ success() }}
         steps:
             - name: Goodbye world
               run: echo "Goodbye world"
     
     deploy:
         runs-on: ubuntu-latest
-        #needs: goodbye
-        #if: ${{ success() }}
+        needs: goodbye
+        if: ${{ success() }}
         steps:
             - name: Deploy world
               run: echo "Deploying world :D"
